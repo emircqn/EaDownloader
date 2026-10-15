@@ -1,0 +1,16 @@
+# Public promotional content only. Never copy the application's checkout here.
+/*
+!/README.md
+!/COPYRIGHT.md
+!/SECURITY.md
+!/.gitignore
+!/assets/
+/assets/*
+!/assets/logo.jpg
+!/assets/cover.png
+!/assets/social-preview.png
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/public-safety.yml

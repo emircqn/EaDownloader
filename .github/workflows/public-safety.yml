@@ -1,0 +1,51 @@
+name: Public content safety
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  public-content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out public content only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Verify the public file inventory
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
+
+          allowed = {
+              'README.md', 'COPYRIGHT.md', 'SECURITY.md', '.gitignore',
+              'assets/logo.jpg', 'assets/cover.png', 'assets/social-preview.png',
+              '.github/workflows/public-safety.yml',
+          }
+          tracked = set(subprocess.check_output(
+              ['git', 'ls-files', '-z'], text=True).strip('\0').split('\0'))
+          unexpected = tracked - allowed
+          if unexpected:
+              raise SystemExit('Non-promotional files found. Review the commit privately.')
+          patterns = (
+              re.compile(rb'-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----'),
+              re.compile(rb'\b\d{7,12}:[A-Za-z0-9_-]{30,}\b'),
+              re.compile(rb'gh[pousr]_[A-Za-z0-9]{30,}'),
+              re.compile(rb'github_pat_[A-Za-z0-9_]{30,}'),
+          )
+          for name in tracked:
+              path = Path(name)
+              if path.is_symlink():
+                  raise SystemExit('Public files must not be symlinks.')
+              if path.suffix not in {'.jpg', '.png'}:
+                  body = path.read_bytes()
+                  if any(pattern.search(body) for pattern in patterns):
+                      raise SystemExit('Credential-shaped text found. Review privately.')
+          print('Public file allowlist and credential-pattern checks passed.')
+          PY
