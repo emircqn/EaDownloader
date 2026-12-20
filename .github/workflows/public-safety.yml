@@ -26,6 +26,8 @@ jobs:
           allowed = {
               'README.md', 'COPYRIGHT.md', 'SECURITY.md', '.gitignore',
               'assets/logo.jpg', 'assets/cover.png', 'assets/social-preview.png',
+              'assets/feature-platforms.png', 'assets/feature-quality.png',
+              'assets/feature-inline.png', 'assets/feature-groups.png',
               '.github/workflows/public-safety.yml',
           }
           tracked = set(subprocess.check_output(

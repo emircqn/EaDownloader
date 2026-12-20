@@ -8,6 +8,10 @@
 /assets/*
 !/assets/logo.jpg
 !/assets/cover.png
+!/assets/feature-platforms.png
+!/assets/feature-quality.png
+!/assets/feature-inline.png
+!/assets/feature-groups.png
 !/assets/social-preview.png
 !/.github/
 /.github/*
